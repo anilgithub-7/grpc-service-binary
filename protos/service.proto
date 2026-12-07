@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package telemetry;
+
+service MonitorService {
+  rpc Ping (PingRequest) returns (PingResponse);
+  rpc StreamMetrics (MetricRequest) returns (stream MetricUpdate);
+}
+
+message PingRequest {
+  string client_id = 1;
+}
+
+message PingResponse {
+  string status = 1;
+}
+
+message MetricRequest {
+  int32 interval_seconds = 1;
+}
+
+message MetricUpdate {
+  float cpu_percent = 1;
+  float memory_percent = 2;
+  int64 timestamp = 3;
+}
